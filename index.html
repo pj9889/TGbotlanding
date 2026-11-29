@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free classifieds Canada</title>
+  <title>Free classifieds Canada P2P</title>
+
+  <!-- Favicon (kuka1.webp) -->
+  <link rel="icon" type="image/webp" href="kuka1.webp" />
+  <link rel="shortcut icon" type="image/webp" href="kuka1.webp" />
+  <link rel="apple-touch-icon" href="kuka1.webp" />
+
+  <!-- Messenger / Social Link Preview Meta Tags -->
+  <meta name="description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Free classifieds Canada P2P" />
+  <meta property="og:title" content="Free classifieds Canada P2P" />
+  <meta property="og:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta property="og:image" content="kuka1.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free classifieds Canada P2P" />
+  <meta name="twitter:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta name="twitter:image" content="kuka1.webp" />
+
   <!-- আলাদা Agent কনফিগ ফাইল -->
   <script src="agent-config.js"></script>
   <style>
@@ -11,6 +29,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -714,21 +736,43 @@
       background-color: #fffdf5;
     }
 
-    .etransfer-banner-wrap {
+    /* ক্লিন Interac e-Transfer ব্র্যান্ড হেডার ব্যানার (ছবি ছাড়া) */
+    .etransfer-header-banner {
       width: 100%;
+      background: linear-gradient(135deg, #fdb913 0%, #f5ab00 100%);
+      border: 1.5px solid #e09e00;
+      border-bottom: 3px solid #0f2342;
       border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid #fdb913;
+      padding: 12px 14px;
       margin-bottom: 14px;
-      background-color: #fdb913;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .etransfer-wide-img {
-      width: 100%;
-      height: auto;
-      max-height: 132px;
-      object-fit: cover;
-      display: block;
+    .etransfer-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      font-style: italic;
+      color: #0f2342;
+      letter-spacing: -0.3px;
+    }
+
+    .etransfer-brand-title sup {
+      font-size: 10px;
+      font-style: normal;
+      margin-left: 1px;
+    }
+
+    .etransfer-secure-pill {
+      background-color: #0f2342;
+      color: #fdb913;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
     }
 
     .guide-box {
@@ -988,7 +1032,7 @@
   </style>
 </head>
 <body>
-  <div class="page-wrapper">
+  <div class="page-wrapper" id="topPageAnchor">
     <!-- Top White Header with Logo -->
     <header class="top-header">
       <img src="koko22.webp" alt="Logo" class="brand-logo" />
@@ -1017,7 +1061,7 @@
     </section>
 
     <!-- Main Body Area -->
-    <main class="main-body">
+    <main class="main-body" id="mainBodyAnchor">
       <!-- Invalid ID Notice -->
       <div id="notFoundBox" class="not-found-box">
         No verified P2P seller profile found for this ID. Please enter a valid Seller ID.
@@ -1158,9 +1202,10 @@
             </div>
 
             <div class="agent-body">
-              <!-- Wide e-Transfer Image -->
-              <div class="etransfer-banner-wrap">
-                <img src="et22.jpg" alt="e-Transfer Payment" class="etransfer-wide-img" />
+              <!-- Clean CSS Interac e-Transfer Banner (No External Image Needed) -->
+              <div class="etransfer-header-banner">
+                <span class="etransfer-brand-title">Interac e-Transfer<sup>®</sup></span>
+                <span class="etransfer-secure-pill">VERIFIED ESCROW</span>
               </div>
 
               <!-- How e-Transfer & Money Code Works -->
@@ -1306,7 +1351,6 @@
   </div>
 
   <script>
-    // ফলব্যাক ডাটা (যদি কোনো কারণে agent-config.js লোড না হয়)
     const fallbackAgent = {
       name: "Kathy Golfetto",
       email: "kathygolf577@outlook.com",
@@ -1370,6 +1414,16 @@
       if (agentMatchTimeout) clearTimeout(agentMatchTimeout);
       if (verifyInterval) clearInterval(verifyInterval);
       if (verifyTimeout) clearTimeout(verifyTimeout);
+    }
+
+    function scrollToElementTop(el) {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const targetY = window.scrollY + rect.top - 12;
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: "smooth"
+      });
     }
 
     function handleSearch(e) {
@@ -1436,6 +1490,9 @@
         totalPrice: totalPrice
       };
 
+      const summaryBox = document.getElementById("summaryBox");
+      const buyBtn = document.getElementById("buyAgentBtn");
+
       document.getElementById("selectedStatus").textContent =
         "You have selected: " + serviceName + " ($" + basePrice + ")";
       document.getElementById("baseLabel").textContent = serviceName + ":";
@@ -1443,8 +1500,13 @@
       document.getElementById("vatAmount").textContent = "+ $" + agentVat.toFixed(2);
       document.getElementById("totalAmount").textContent = "$" + totalPrice.toFixed(2);
 
-      document.getElementById("summaryBox").style.display = "block";
-      document.getElementById("buyAgentBtn").style.display = "block";
+      summaryBox.style.display = "block";
+      buyBtn.style.display = "block";
+
+      // সার্ভিস সিলেক্ট করার সাথে সাথে পেজ স্মুথভাবে উপরে উঠে বাটনটি দেখাবে
+      setTimeout(() => {
+        scrollToElementTop(summaryBox);
+      }, 60);
     }
 
     function startAgentSearch() {
@@ -1475,6 +1537,11 @@
       submitBtn.disabled = false;
       searchingBox.style.display = "flex";
 
+      // বাটনে ক্লিক করার সাথে সাথে পেজ উপরে উঠে এজেন্ট খোঁজার বাফারিং দেখাবে
+      setTimeout(() => {
+        scrollToElementTop(searchingBox);
+      }, 60);
+
       let secondsLeft = 10;
       timerBadge.textContent = "Finding best agent for this P2P trade... " + secondsLeft + "s";
 
@@ -1495,7 +1562,7 @@
           "$" + selectedPackage.totalPrice.toFixed(2);
 
         paymentSection.style.display = "block";
-        agentFlowWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        scrollToElementTop(agentFlowWrapper);
       }, 10000);
     }
 
@@ -1581,7 +1648,7 @@
         verifyBox.style.display = "none";
         alertBox.style.display = "block";
         submitBtn.disabled = false;
-        alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        scrollToElementTop(alertBox);
       }, 120000);
     }
   </script>
