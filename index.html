@@ -30,7 +30,7 @@
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.04);
     }
 
-    /* উপরের সাদা হেডার অংশ (অরিজিনালের সমান লোগো সাইজ সহ) */
+    /* উপরের সাদা হেডার অংশ */
     .top-header {
       width: 100%;
       height: 60px;
@@ -130,10 +130,88 @@
       fill: none;
     }
 
-    /* নিচের খালি সাদা অংশ */
+    /* নিচের কনটেন্ট এরিয়া */
     .main-body {
       flex: 1;
       background-color: #ffffff;
+      padding: 18px 14px 28px 14px;
+      color: #22262a;
+    }
+
+    .info-card {
+      border: 1px solid #e3e8ee;
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #fafbfd;
+      margin-bottom: 14px;
+    }
+
+    .info-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #00579e;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3a4148;
+      margin-bottom: 8px;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #3a4148;
+    }
+
+    .step-badge {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #00579e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .rule-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #3a4148;
+    }
+
+    .highlight-note {
+      border-left: 4px solid #00579e;
+      background-color: #f0f6fc;
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #1f2d3d;
     }
   </style>
 </head>
@@ -146,7 +224,7 @@
 
     <!-- Blue Section with Title & Search Bar -->
     <section class="blue-banner">
-      <h1 class="banner-title">Free Classifieds Canada</h1>
+      <h1 class="banner-title">Free classifieds Canada</h1>
 
       <form class="search-box" action="#" method="get" onsubmit="handleSearch(event)">
         <input 
@@ -165,8 +243,50 @@
       </form>
     </section>
 
-    <!-- Clean White Body Area -->
-    <main class="main-body"></main>
+    <!-- P2P Service Information Section -->
+    <main class="main-body">
+      <div class="info-card">
+        <h2>Safe P2P Service for Locanto Visitors</h2>
+        <p>
+          Enter a seller's ID number in the search bar above to view the seller's profile and available service. Through our P2P process assisted by a dedicated Locanto agent, buyers can complete transactions safely across any product, service, personal service, or escort service.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>How P2P Protection Works</h2>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-badge">1</span>
+            <span><strong>Search &amp; Select:</strong> Search the seller's ID to check their profile and service details.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-badge">2</span>
+            <span><strong>Pay via Agent System:</strong> Complete payment through the agent's payment system to buy the service.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-badge">3</span>
+            <span><strong>Receive Money Code:</strong> After payment, you receive a unique money code.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-badge">4</span>
+            <span><strong>Release After Service:</strong> Give the code to the seller only <em>after</em> receiving your service so the seller can claim the payment from the agent.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>Fees, Refunds &amp; Cancellation Rules</h2>
+        <ul class="rule-list">
+          <li><strong>20% Service Fee:</strong> A 20% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
+          <li><strong>24-Hour Scam / Non-Delivery Protection:</strong> If a seller scams you or fails to deliver the service, you can request a refund or payment cancellation from the agent within <strong>24 hours</strong>. Verification takes a maximum of <strong>24 hours</strong>.</li>
+          <li><strong>Zero Fee on Cancelled P2P:</strong> If a P2P transaction is cancelled, the Locanto agent refunds your payment with <strong>no fee</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="highlight-note">
+        <strong>Complete Safety Coverage:</strong> Locanto agents support P2P protection for all products, services, personal services, and escort services to ensure secure transactions.
+      </div>
+    </main>
   </div>
 
   <script>
