@@ -28,6 +28,7 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.04);
+      position: relative;
     }
 
     /* উপরের সাদা হেডার অংশ */
@@ -61,7 +62,6 @@
       align-items: center;
     }
 
-    /* ব্যানারের মাঝখানের টাইটেল টেক্সট */
     .banner-title {
       color: #ffffff;
       font-size: 21px;
@@ -134,10 +134,11 @@
     .main-body {
       flex: 1;
       background-color: #ffffff;
-      padding: 18px 14px 28px 14px;
+      padding: 18px 14px 32px 14px;
       color: #22262a;
     }
 
+    /* ডিফল্ট ইনফো কার্ড স্টাইল */
     .info-card {
       border: 1px solid #e3e8ee;
       border-radius: 8px;
@@ -213,6 +214,375 @@
       line-height: 1.5;
       color: #1f2d3d;
     }
+
+    /* ভুল আইডি মেসেজ */
+    .not-found-box {
+      display: none;
+      border: 1px solid #f5c2c7;
+      background-color: #fff5f5;
+      color: #842029;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* ৪ সেকেন্ডের বাফারিং ওভারলে */
+    .loading-overlay {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e3e8ee;
+      border-top-color: #00579e;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #00579e;
+      margin-bottom: 4px;
+    }
+
+    .loading-subtext {
+      font-size: 13px;
+      color: #6c757d;
+    }
+
+    /* সেলার প্রোফাইল কার্ড */
+    .seller-profile-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-card {
+      border: 1px solid #dce3ec;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .profile-top {
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #edf1f5;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .seller-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #00579e;
+      flex-shrink: 0;
+      background-color: #e9ecef;
+    }
+
+    .seller-meta {
+      flex: 1;
+    }
+
+    .seller-id-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #00579e;
+      background-color: #e6f0fa;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+
+    .seller-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .seller-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1c2228;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #e7f6ec;
+      color: #137333;
+      border: 1px solid #bce3c8;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .verified-badge svg {
+      width: 13px;
+      height: 13px;
+      fill: #137333;
+    }
+
+    .seller-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #495057;
+    }
+
+    .rating-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .trade-count {
+      color: #3a4148;
+      font-weight: 500;
+    }
+
+    .trade-count strong {
+      color: #00579e;
+    }
+
+    /* View Service বাটন */
+    .view-service-wrap {
+      padding: 14px 16px;
+      background-color: #ffffff;
+    }
+
+    .view-service-btn {
+      width: 100%;
+      padding: 12px 16px;
+      background-color: #f0f6fc;
+      color: #00579e;
+      border: 1.5px solid #00579e;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .view-service-btn:hover {
+      background-color: #e3effb;
+    }
+
+    .view-service-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #00579e;
+      stroke-width: 2.3;
+      fill: none;
+      transition: transform 0.2s ease;
+    }
+
+    .view-service-btn.active svg {
+      transform: rotate(180deg);
+    }
+
+    /* সার্ভিস লিস্ট প্যানেল */
+    .service-drawer {
+      display: none;
+      padding: 4px 16px 18px 16px;
+      border-top: 1px solid #edf1f5;
+      background-color: #fafbfd;
+    }
+
+    .select-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: #525c66;
+      margin: 12px 0 10px 0;
+    }
+
+    .service-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .service-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background-color: #ffffff;
+      border: 1.5px solid #d5dde6;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .service-option:hover {
+      border-color: #00579e;
+      background-color: #f7fbff;
+    }
+
+    .service-option.selected {
+      border-color: #00579e;
+      background-color: #eef6ff;
+      box-shadow: 0 0 0 1px #00579e;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radio-circle {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid #9aa5b1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-option.selected .radio-circle {
+      border-color: #00579e;
+    }
+
+    .radio-circle::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #00579e;
+      display: none;
+    }
+
+    .service-option.selected .radio-circle::after {
+      display: block;
+    }
+
+    .service-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1f262e;
+    }
+
+    .service-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #00579e;
+    }
+
+    /* সিলেক্টেড সামারি বক্স (Base + 20% Agent VAT) */
+    .summary-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background-color: #ffffff;
+      border: 1px solid #c6daf0;
+      border-radius: 8px;
+    }
+
+    .selected-status {
+      font-size: 13.5px;
+      color: #137333;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #dce3ec;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #495057;
+      margin-bottom: 6px;
+    }
+
+    .price-row.total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e3e8ee;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #11161b;
+      margin-bottom: 0;
+    }
+
+    /* প্রফেশনাল এজেন্ট বাই বাটন */
+    .buy-agent-btn {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: #00579e;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 87, 158, 0.25);
+      transition: background-color 0.15s ease;
+    }
+
+    .buy-agent-btn:hover {
+      background-color: #00447c;
+    }
+
+    .buy-agent-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-subtext {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #dcebf9;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
@@ -229,6 +599,7 @@
       <form class="search-box" action="#" method="get" onsubmit="handleSearch(event)">
         <input 
           type="text" 
+          id="searchInput"
           class="search-input" 
           placeholder="I am looking for..." 
           aria-label="I am looking for..."
@@ -243,56 +614,240 @@
       </form>
     </section>
 
-    <!-- P2P Service Information Section -->
+    <!-- Main Body Area -->
     <main class="main-body">
-      <div class="info-card">
-        <h2>Safe P2P Service for Locanto Visitors</h2>
-        <p>
-          Enter a seller's ID number in the search bar above to view the seller's profile and available service. Through our P2P process assisted by a dedicated Locanto agent, buyers can complete transactions safely across any product, service, personal service, or escort service.
-        </p>
+      <!-- Invalid ID Notice -->
+      <div id="notFoundBox" class="not-found-box">
+        No verified P2P seller profile found for this ID. Please enter a valid Seller ID.
       </div>
 
-      <div class="info-card">
-        <h2>How P2P Protection Works</h2>
-        <ul class="step-list">
-          <li class="step-item">
-            <span class="step-badge">1</span>
-            <span><strong>Search &amp; Select:</strong> Search the seller's ID to check their profile and service details.</span>
-          </li>
-          <li class="step-item">
-            <span class="step-badge">2</span>
-            <span><strong>Pay via Agent System:</strong> Complete payment through the agent's payment system to buy the service.</span>
-          </li>
-          <li class="step-item">
-            <span class="step-badge">3</span>
-            <span><strong>Receive Money Code:</strong> After payment, you receive a unique money code.</span>
-          </li>
-          <li class="step-item">
-            <span class="step-badge">4</span>
-            <span><strong>Release After Service:</strong> Give the code to the seller only <em>after</em> receiving your service so the seller can claim the payment from the agent.</span>
-          </li>
-        </ul>
+      <!-- 4-Second Buffering Screen -->
+      <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Searching P2P Seller Profile...</div>
+        <div class="loading-subtext">Verifying seller status and active services</div>
       </div>
 
-      <div class="info-card">
-        <h2>Fees, Refunds &amp; Cancellation Rules</h2>
-        <ul class="rule-list">
-          <li><strong>20% Service Fee:</strong> A 20% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
-          <li><strong>24-Hour Scam / Non-Delivery Protection:</strong> If a seller scams you or fails to deliver the service, you can request a refund or payment cancellation from the agent within <strong>24 hours</strong>. Verification takes a maximum of <strong>24 hours</strong>.</li>
-          <li><strong>Zero Fee on Cancelled P2P:</strong> If a P2P transaction is cancelled, the Locanto agent refunds your payment with <strong>no fee</strong>.</li>
-        </ul>
-      </div>
+      <!-- Seller Profile Section (Appears for L2699) -->
+      <section id="sellerProfileSection" class="seller-profile-section">
+        <div class="profile-card">
+          <div class="profile-top">
+            <img src="pza.webp" alt="Nina MacLeod" class="seller-avatar" />
+            <div class="seller-meta">
+              <span class="seller-id-tag">Seller ID: L2699</span>
+              <div class="seller-name-row">
+                <h2 class="seller-name">Nina MacLeod</h2>
+                <span class="verified-badge">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1.5l2.39 1.74 2.95-.22.92 2.82 2.52 1.55-.92 2.82.92 2.82-2.52 1.55-.92 2.82-2.95-.22L10 18.5l-2.39-1.74-2.95.22-.92-2.82-2.52-1.55.92-2.82-.92-2.82 2.52-1.55.92-2.82 2.95.22L10 1.5zm-1.1 11.4l4.7-4.7-1.06-1.06-3.64 3.64-1.64-1.64-1.06 1.06 2.7 2.7z"/>
+                  </svg>
+                  Verified Seller
+                </span>
+              </div>
+              <div class="seller-stats">
+                <span class="rating-box">
+                  <span class="stars">★★★★★</span> 5.0
+                </span>
+                <span>•</span>
+                <span class="trade-count"><strong>47</strong> Successful Trades</span>
+              </div>
+            </div>
+          </div>
 
-      <div class="highlight-note">
-        <strong>Complete Safety Coverage:</strong> Locanto agents support P2P protection for all products, services, personal services, and escort services to ensure secure transactions.
+          <!-- View Service Toggle Button -->
+          <div class="view-service-wrap">
+            <button type="button" id="viewServiceBtn" class="view-service-btn" onclick="toggleServices()">
+              <span>View Service</span>
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Collapsible Service List -->
+          <div id="serviceDrawer" class="service-drawer">
+            <div class="select-hint">Tap to select a service package below:</div>
+
+            <div class="service-options">
+              <div class="service-option" onclick="selectService(this, 'Incall - 30 Min', 120)">
+                <div class="option-left">
+                  <span class="radio-circle"></span>
+                  <span class="service-title">Incall — 30 Min</span>
+                </div>
+                <span class="service-price">$120</span>
+              </div>
+
+              <div class="service-option" onclick="selectService(this, 'Incall - 60 Min', 200)">
+                <div class="option-left">
+                  <span class="radio-circle"></span>
+                  <span class="service-title">Incall — 60 Min</span>
+                </div>
+                <span class="service-price">$200</span>
+              </div>
+
+              <div class="service-option" onclick="selectService(this, 'Outcall - 30 Min', 150)">
+                <div class="option-left">
+                  <span class="radio-circle"></span>
+                  <span class="service-title">Outcall — 30 Min</span>
+                </div>
+                <span class="service-price">$150</span>
+              </div>
+
+              <div class="service-option" onclick="selectService(this, 'Outcall - 60 Min', 300)">
+                <div class="option-left">
+                  <span class="radio-circle"></span>
+                  <span class="service-title">Outcall — 60 Min</span>
+                </div>
+                <span class="service-price">$300</span>
+              </div>
+            </div>
+
+            <!-- Selected Service + 20% Agent VAT Breakdown -->
+            <div id="summaryBox" class="summary-box">
+              <div id="selectedStatus" class="selected-status"></div>
+              <div class="price-row">
+                <span id="baseLabel">Service Fee:</span>
+                <span id="baseAmount">$0.00</span>
+              </div>
+              <div class="price-row">
+                <span>Locanto Agent Fee / VAT (20%):</span>
+                <span id="vatAmount">$0.00</span>
+              </div>
+              <div class="price-row total">
+                <span>Total Payable Amount:</span>
+                <span id="totalAmount">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Professional Buy via Agent Button -->
+            <button type="button" id="buyAgentBtn" class="buy-agent-btn" onclick="proceedToAgent()">
+              Buy Service via Locanto P2P Agent
+              <span class="btn-subtext">100% Escrow Protected • Money Code Released After Service</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Default P2P Service Information Section -->
+      <div id="defaultInfoSection">
+        <div class="info-card">
+          <h2>Safe P2P Service for Locanto Visitors</h2>
+          <p>
+            Enter a seller's ID number in the search bar above to view the seller's profile and available service. Through our P2P process assisted by a dedicated Locanto agent, buyers can complete transactions safely across any product, service, personal service, or escort service.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h2>How P2P Protection Works</h2>
+          <ul class="step-list">
+            <li class="step-item">
+              <span class="step-badge">1</span>
+              <span><strong>Search &amp; Select:</strong> Search the seller's ID to check their profile and service details.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">2</span>
+              <span><strong>Pay via Agent System:</strong> Complete payment through the agent's payment system to buy the service.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">3</span>
+              <span><strong>Receive Money Code:</strong> After payment, you receive a unique money code.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">4</span>
+              <span><strong>Release After Service:</strong> Give the code to the seller only <em>after</em> receiving your service so the seller can claim the payment from the agent.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Fees, Refunds &amp; Cancellation Rules</h2>
+          <ul class="rule-list">
+            <li><strong>20% Service Fee:</strong> A 20% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
+            <li><strong>24-Hour Scam / Non-Delivery Protection:</strong> If a seller scams you or fails to deliver the service, you can request a refund or payment cancellation from the agent within <strong>24 hours</strong>. Verification takes a maximum of <strong>24 hours</strong>.</li>
+            <li><strong>Zero Fee on Cancelled P2P:</strong> If a P2P transaction is cancelled, the Locanto agent refunds your payment with <strong>no fee</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="highlight-note">
+          <strong>Complete Safety Coverage:</strong> Locanto agents support P2P protection for all products, services, personal services, and escort services to ensure secure transactions.
+        </div>
       </div>
     </main>
   </div>
 
   <script>
+    let searchTimer = null;
+
     function handleSearch(e) {
       e.preventDefault();
-      // এখানে পরবর্তীতে আপনার সার্চ বা রিডাইরেক্ট অ্যাকশন বসাতে পারবেন
+
+      const inputVal = document.getElementById("searchInput").value.trim().toUpperCase();
+      const defaultInfo = document.getElementById("defaultInfoSection");
+      const loadingOverlay = document.getElementById("loadingOverlay");
+      const sellerSection = document.getElementById("sellerProfileSection");
+      const notFoundBox = document.getElementById("notFoundBox");
+
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+      }
+
+      if (!inputVal) {
+        return;
+      }
+
+      notFoundBox.style.display = "none";
+      sellerSection.style.display = "none";
+      defaultInfo.style.display = "none";
+
+      if (inputVal === "L2699") {
+        loadingOverlay.style.display = "flex";
+
+        searchTimer = setTimeout(() => {
+          loadingOverlay.style.display = "none";
+          sellerSection.style.display = "block";
+        }, 4000);
+      } else {
+        loadingOverlay.style.display = "none";
+        defaultInfo.style.display = "block";
+        notFoundBox.style.display = "block";
+      }
+    }
+
+    function toggleServices() {
+      const btn = document.getElementById("viewServiceBtn");
+      const drawer = document.getElementById("serviceDrawer");
+      const isOpen = drawer.style.display === "block";
+
+      if (isOpen) {
+        drawer.style.display = "none";
+        btn.classList.remove("active");
+      } else {
+        drawer.style.display = "block";
+        btn.classList.add("active");
+      }
+    }
+
+    function selectService(element, serviceName, basePrice) {
+      const allOptions = document.querySelectorAll(".service-option");
+      allOptions.forEach(opt => opt.classList.remove("selected"));
+      element.classList.add("selected");
+
+      const agentVat = basePrice * 0.20;
+      const totalPrice = basePrice + agentVat;
+
+      document.getElementById("selectedStatus").textContent =
+        "You have selected: " + serviceName + " ($" + basePrice + ")";
+      document.getElementById("baseLabel").textContent = serviceName + ":";
+      document.getElementById("baseAmount").textContent = "$" + basePrice.toFixed(2);
+      document.getElementById("vatAmount").textContent = "+ $" + agentVat.toFixed(2);
+      document.getElementById("totalAmount").textContent = "$" + totalPrice.toFixed(2);
+
+      document.getElementById("summaryBox").style.display = "block";
+      document.getElementById("buyAgentBtn").style.display = "block";
+    }
+
+    function proceedToAgent() {
+      // পরবর্তী ধাপের অ্যাকশন এখানে যুক্ত হবে
     }
   </script>
 </body>
