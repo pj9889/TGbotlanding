@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free classifieds Canada</title>
+  <!-- আলাদা Agent কনফিগ ফাইল -->
+  <script src="agent-config.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -608,7 +610,7 @@
       margin-top: 2px;
     }
 
-    /* এজেন্ট ফ্লো কন্টেইনার (ইনফো সেকশনের জায়গায় রেন্ডার হবে) */
+    /* এজেন্ট ফ্লো কন্টেইনার */
     .agent-flow-wrapper {
       display: none;
       animation: fadeIn 0.25s ease-in-out;
@@ -622,7 +624,6 @@
       overflow: hidden;
     }
 
-    /* Interac e-Transfer গোল্ড-অ্যাম্বার (#fdb913) ও ডিপ নেভি (#0f2342) থিম */
     .agent-header {
       padding: 14px 16px;
       background: linear-gradient(135deg, #0f2342 0%, #173563 100%);
@@ -748,7 +749,6 @@
       color: #0f2342;
     }
 
-    /* e-Transfer ম্যাচিং পেমেন্ট ডিটেইলস কার্ড */
     .payment-details-box {
       background-color: #ffffff;
       border: 1.5px solid #f3c623;
@@ -924,7 +924,6 @@
       cursor: not-allowed;
     }
 
-    /* ২ মিনিট ভেরিফিকেশন বাফারিং বক্স */
     .verify-loading-box {
       display: none;
       margin-top: 14px;
@@ -959,7 +958,6 @@
       border-radius: 12px;
     }
 
-    /* পেমেন্ট রিসিভড হয়নি ওয়ার্নিং কার্ড */
     .payment-alert-box {
       display: none;
       margin-top: 14px;
@@ -1132,7 +1130,7 @@
         </div>
       </section>
 
-      <!-- Agent Flow Container (Renders in the info area after clicking Buy Service via Locanto P2P Agent) -->
+      <!-- Agent Flow Container -->
       <div id="agentFlowWrapper" class="agent-flow-wrapper">
         <!-- 10-Second Agent Matching Buffering -->
         <div id="agentSearchingBox" class="loading-overlay">
@@ -1147,15 +1145,15 @@
           <div class="agent-card">
             <div class="agent-header">
               <div class="agent-logo-wrap">
-                <img src="sup1.webp" alt="Kathy Golfetto" class="agent-logo" />
+                <img id="agentAvatarImg" src="sup1.webp" alt="Agent" class="agent-logo" />
                 <span class="online-dot"></span>
               </div>
               <div class="agent-info">
                 <div class="agent-top-row">
-                  <span class="agent-name">Kathy Golfetto</span>
-                  <span class="active-pill">Active</span>
+                  <span id="agentHeaderName" class="agent-name">Kathy Golfetto</span>
+                  <span id="agentStatusBadge" class="active-pill">Active</span>
                 </div>
-                <div class="agent-email-line"><strong>Gmail:</strong> kathygolf577@outlook.com</div>
+                <div class="agent-email-line"><strong>Gmail:</strong> <span id="agentHeaderEmail">kathygolf577@outlook.com</span></div>
               </div>
             </div>
 
@@ -1181,7 +1179,7 @@
                   <span class="detail-label">Agent Account Name:</span>
                   <div class="detail-value-wrap">
                     <span id="agentNameText" class="detail-value">Kathy Golfetto</span>
-                    <button type="button" class="copy-icon-btn" onclick="copyTextValue('Kathy Golfetto', this)" title="Copy Name">
+                    <button type="button" id="copyNameBtn" class="copy-icon-btn" title="Copy Name">
                       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -1195,7 +1193,7 @@
                   <span class="detail-label">Agent Account Email:</span>
                   <div class="detail-value-wrap">
                     <span id="agentEmailText" class="detail-value">kathygolf577@outlook.com</span>
-                    <button type="button" class="copy-icon-btn" onclick="copyTextValue('kathygolf577@outlook.com', this)" title="Copy Email">
+                    <button type="button" id="copyEmailBtn" class="copy-icon-btn" title="Copy Email">
                       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -1308,6 +1306,52 @@
   </div>
 
   <script>
+    // ফলব্যাক ডাটা (যদি কোনো কারণে agent-config.js লোড না হয়)
+    const fallbackAgent = {
+      name: "Kathy Golfetto",
+      email: "kathygolf577@outlook.com",
+      status: "Active",
+      avatar: "sup1.webp"
+    };
+
+    const currentAgent = (typeof AGENT_CONFIG !== "undefined")
+      ? { ...fallbackAgent, ...AGENT_CONFIG }
+      : fallbackAgent;
+
+    function applyAgentConfig() {
+      const avatarImg = document.getElementById("agentAvatarImg");
+      const headerName = document.getElementById("agentHeaderName");
+      const headerEmail = document.getElementById("agentHeaderEmail");
+      const statusBadge = document.getElementById("agentStatusBadge");
+      const nameText = document.getElementById("agentNameText");
+      const emailText = document.getElementById("agentEmailText");
+      const copyNameBtn = document.getElementById("copyNameBtn");
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+
+      if (avatarImg && currentAgent.avatar) {
+        avatarImg.src = currentAgent.avatar;
+        avatarImg.alt = currentAgent.name;
+      }
+      if (headerName) headerName.textContent = currentAgent.name;
+      if (headerEmail) headerEmail.textContent = currentAgent.email;
+      if (statusBadge && currentAgent.status) statusBadge.textContent = currentAgent.status;
+      if (nameText) nameText.textContent = currentAgent.name;
+      if (emailText) emailText.textContent = currentAgent.email;
+
+      if (copyNameBtn) {
+        copyNameBtn.onclick = function () {
+          copyTextValue(currentAgent.name, this);
+        };
+      }
+      if (copyEmailBtn) {
+        copyEmailBtn.onclick = function () {
+          copyTextValue(currentAgent.email, this);
+        };
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", applyAgentConfig);
+
     let searchTimer = null;
     let agentMatchInterval = null;
     let agentMatchTimeout = null;
@@ -1406,12 +1450,13 @@
     function startAgentSearch() {
       if (!selectedPackage.name) return;
 
+      applyAgentConfig();
+
       if (agentMatchInterval) clearInterval(agentMatchInterval);
       if (agentMatchTimeout) clearTimeout(agentMatchTimeout);
       if (verifyInterval) clearInterval(verifyInterval);
       if (verifyTimeout) clearTimeout(verifyTimeout);
 
-      // আগে যেখানে টেক্সট বসানো হয়েছিল (defaultInfoSection), সেই জায়গায় এজেন্ট ফ্লো দেখানো হবে
       const defaultInfo = document.getElementById("defaultInfoSection");
       const agentFlowWrapper = document.getElementById("agentFlowWrapper");
       const searchingBox = document.getElementById("agentSearchingBox");
@@ -1512,7 +1557,6 @@
       if (verifyInterval) clearInterval(verifyInterval);
       if (verifyTimeout) clearTimeout(verifyTimeout);
 
-      // ২ মিনিট = ১২০ সেকেন্ড
       let totalSeconds = 120;
 
       function updateClock() {
