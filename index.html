@@ -5,30 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free classifieds Canada P2P</title>
 
-  <!-- Favicon (kuka1.webp) -->
   <link rel="icon" type="image/webp" href="kuka1.webp" />
   <link rel="shortcut icon" type="image/webp" href="kuka1.webp" />
   <link rel="apple-touch-icon" href="kuka1.webp" />
 
-  <!-- Messenger / Social Link Preview Meta Tags -->
-  <meta name="description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta name="description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Users." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Free classifieds Canada P2P" />
   <meta property="og:title" content="Free classifieds Canada P2P" />
-  <meta property="og:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta property="og:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Users." />
   <meta property="og:image" content="kuka1.webp" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Free classifieds Canada P2P" />
-  <meta name="twitter:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Visitors." />
+  <meta name="twitter:description" content="Verified P2P Protection & Safe Escrow Service for Free Classifieds Canada Users." />
   <meta name="twitter:image" content="kuka1.webp" />
 
-  <!-- আলাদা Agent কনফিগ ফাইল -->
   <script src="agent-config.js"></script>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    img {
+      pointer-events: none;
+      -webkit-user-drag: none;
     }
 
     html {
@@ -43,7 +57,6 @@
       min-height: 100vh;
     }
 
-    /* মোবাইল-ফার্স্ট কন্টেইনার */
     .page-wrapper {
       width: 100%;
       max-width: 480px;
@@ -55,7 +68,6 @@
       position: relative;
     }
 
-    /* উপরের সাদা হেডার অংশ */
     .top-header {
       width: 100%;
       height: 60px;
@@ -74,7 +86,6 @@
       display: block;
     }
 
-    /* নীল ব্যানার সেকশন */
     .blue-banner {
       width: 100%;
       height: 148px;
@@ -96,7 +107,6 @@
       margin-bottom: 14px;
     }
 
-    /* সার্চ বার বক্স */
     .search-box {
       width: 100%;
       height: 46px;
@@ -154,15 +164,13 @@
       fill: none;
     }
 
-    /* নিচের কনটেন্ট এরিয়া */
     .main-body {
       flex: 1;
       background-color: #ffffff;
-      padding: 18px 14px 36px 14px;
+      padding: 18px 14px 28px 14px;
       color: #22262a;
     }
 
-    /* ডিফল্ট ইনফো কার্ড স্টাইল */
     .info-card {
       border: 1px solid #e3e8ee;
       border-radius: 8px;
@@ -239,7 +247,6 @@
       color: #1f2d3d;
     }
 
-    /* ভুল আইডি মেসেজ */
     .not-found-box {
       display: none;
       border: 1px solid #f5c2c7;
@@ -252,7 +259,6 @@
       margin-bottom: 14px;
     }
 
-    /* বাফারিং ওভারলে */
     .loading-overlay {
       display: none;
       flex-direction: column;
@@ -304,7 +310,6 @@
       border-radius: 14px;
     }
 
-    /* সেলার প্রোফাইল কার্ড */
     .seller-profile-section {
       display: none;
       animation: fadeIn 0.25s ease-in-out;
@@ -422,7 +427,6 @@
       color: #00579e;
     }
 
-    /* View Service বাটন */
     .view-service-wrap {
       padding: 14px 16px;
       background-color: #ffffff;
@@ -462,7 +466,6 @@
       transform: rotate(180deg);
     }
 
-    /* সার্ভিস লিস্ট প্যানেল */
     .service-drawer {
       display: none;
       padding: 4px 16px 18px 16px;
@@ -493,7 +496,6 @@
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
-      user-select: none;
     }
 
     .service-option:hover {
@@ -553,7 +555,6 @@
       color: #00579e;
     }
 
-    /* সিলেক্টেড সামারি বক্স */
     .summary-box {
       display: none;
       margin-top: 14px;
@@ -590,7 +591,6 @@
       margin-bottom: 0;
     }
 
-    /* হালকা পপআপ এনিমেশনসহ Buy Service via Locanto P2P Agent বাটন */
     @keyframes softPopup {
       0%, 100% {
         transform: scale(1);
@@ -632,7 +632,6 @@
       margin-top: 2px;
     }
 
-    /* এজেন্ট ফ্লো কন্টেইনার */
     .agent-flow-wrapper {
       display: none;
       animation: fadeIn 0.25s ease-in-out;
@@ -728,7 +727,6 @@
     .agent-email-line {
       font-size: 13px;
       color: #fde68a;
-      word-break: break-word;
     }
 
     .agent-body {
@@ -736,7 +734,6 @@
       background-color: #fffdf5;
     }
 
-    /* ক্লিন Interac e-Transfer ব্র্যান্ড হেডার ব্যানার */
     .etransfer-header-banner {
       width: 100%;
       background: linear-gradient(135deg, #fdb913 0%, #f5ab00 100%);
@@ -1022,7 +1019,6 @@
       color: #842029;
     }
 
-    /* Telegram Support বাটন ও আইকন */
     .tg-support-link {
       margin-top: 12px;
       display: inline-flex;
@@ -1058,16 +1054,25 @@
       color: #dc3545;
       font-weight: 600;
     }
+
+    .site-footer {
+      width: 100%;
+      padding: 16px 14px;
+      background-color: #f8fafc;
+      border-top: 1px solid #e3e8ee;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
   <div class="page-wrapper" id="topPageAnchor">
-    <!-- Top White Header with Logo -->
     <header class="top-header">
       <img src="koko22.webp" alt="Logo" class="brand-logo" />
     </header>
 
-    <!-- Blue Section with Title & Search Bar -->
     <section class="blue-banner">
       <h1 class="banner-title">Free classifieds Canada</h1>
 
@@ -1089,21 +1094,17 @@
       </form>
     </section>
 
-    <!-- Main Body Area -->
     <main class="main-body" id="mainBodyAnchor">
-      <!-- Invalid ID Notice -->
       <div id="notFoundBox" class="not-found-box">
         No verified P2P seller profile found for this ID. Please enter a valid Seller ID.
       </div>
 
-      <!-- 4-Second Seller Buffering Screen -->
       <div id="loadingOverlay" class="loading-overlay">
         <div class="spinner"></div>
         <div class="loading-text">Searching P2P Seller Profile...</div>
         <div class="loading-subtext">Verifying seller status and active services</div>
       </div>
 
-      <!-- Seller Profile Section (Appears for L2699) -->
       <section id="sellerProfileSection" class="seller-profile-section">
         <div class="profile-card">
           <div class="profile-top">
@@ -1129,7 +1130,6 @@
             </div>
           </div>
 
-          <!-- View Service Toggle Button -->
           <div class="view-service-wrap">
             <button type="button" id="viewServiceBtn" class="view-service-btn" onclick="toggleServices()">
               <span>View Service</span>
@@ -1139,7 +1139,6 @@
             </button>
           </div>
 
-          <!-- Collapsible Service List -->
           <div id="serviceDrawer" class="service-drawer">
             <div class="select-hint">Tap to select a service package below:</div>
 
@@ -1177,7 +1176,6 @@
               </div>
             </div>
 
-            <!-- Selected Service + 20% Agent VAT Breakdown -->
             <div id="summaryBox" class="summary-box">
               <div id="selectedStatus" class="selected-status"></div>
               <div class="price-row">
@@ -1194,7 +1192,6 @@
               </div>
             </div>
 
-            <!-- Professional Buy via Agent Button with Soft Popup -->
             <button type="button" id="buyAgentBtn" class="buy-agent-btn" onclick="startAgentSearch()">
               Buy Service via Locanto P2P Agent
               <span class="btn-subtext">100% Escrow Protected • Money Code Released After Service</span>
@@ -1203,9 +1200,7 @@
         </div>
       </section>
 
-      <!-- Agent Flow Container -->
       <div id="agentFlowWrapper" class="agent-flow-wrapper">
-        <!-- 10-Second Agent Matching Buffering -->
         <div id="agentSearchingBox" class="loading-overlay">
           <div class="spinner"></div>
           <div class="loading-text">Finding an available agent for this P2P trade...</div>
@@ -1213,7 +1208,6 @@
           <span id="agentSearchTimer" class="timer-pill">Finding best agent for this P2P trade... 10s</span>
         </div>
 
-        <!-- Assigned Agent & e-Transfer Payment Card -->
         <div id="agentPaymentSection" class="agent-payment-section">
           <div class="agent-card">
             <div class="agent-header">
@@ -1231,18 +1225,15 @@
             </div>
 
             <div class="agent-body">
-              <!-- Clean CSS Interac e-Transfer Banner -->
               <div class="etransfer-header-banner">
                 <span class="etransfer-brand-title">Interac e-Transfer<sup>®</sup></span>
                 <span class="etransfer-secure-pill">VERIFIED ESCROW</span>
               </div>
 
-              <!-- How e-Transfer & Money Code Works -->
               <div class="guide-box">
                 <strong>How e-Transfer &amp; Money Code Verification Works:</strong> Send your total payment via <strong>Interac e-Transfer</strong> to the agent account below, then enter your sender e-Transfer email and click <strong>Submit And Get Money Code</strong>. The agent takes a <strong>maximum of 5 minutes</strong> to verify your payment and issue your <strong>Money Code</strong>. Only give the Money Code to the seller <em>after</em> receiving your service.
               </div>
 
-              <!-- e-Transfer Styled Agent Payment Details Card -->
               <div class="payment-details-box">
                 <div class="payment-box-header">
                   <span class="payment-box-title">Agent e-Transfer Payment Details</span>
@@ -1291,7 +1282,6 @@
                   </div>
                 </div>
 
-                <!-- Buyer e-Transfer Email Input -->
                 <div class="form-group">
                   <label for="buyerEmailInput" class="form-label">Your e-Transfer Sender Email (for payment verification):</label>
                   <input 
@@ -1314,7 +1304,6 @@
                 Submit And Get Money Code
               </button>
 
-              <!-- 2-Minute Fake Verification Buffering -->
               <div id="verifyLoadingBox" class="verify-loading-box">
                 <div class="spinner"></div>
                 <div class="verify-status-title">Agent is verifying your payment...</div>
@@ -1322,7 +1311,6 @@
                 <span id="verifyCountdown" class="countdown-text">Time remaining: 02:00</span>
               </div>
 
-              <!-- Payment Not Received Alert + Telegram Support -->
               <div id="paymentAlertBox" class="payment-alert-box">
                 <strong>No Payment Received Yet</strong>
                 The agent has not received any payment for this transaction yet. Please complete your e-Transfer payment first and then click <strong>Submit And Get Money Code</strong>.
@@ -1339,7 +1327,6 @@
         </div>
       </div>
 
-      <!-- Default P2P Service Information Section -->
       <div id="defaultInfoSection">
         <div class="info-card">
           <h2>Safe P2P Service for Locanto Users</h2>
@@ -1384,9 +1371,50 @@
         </div>
       </div>
     </main>
+
+    <footer class="site-footer">
+      Copyright © 2006-2026 Locanto™
+    </footer>
   </div>
 
   <script>
+    (function protectPage() {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("copy", function (e) {
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("cut", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (isCtrlOrCmd && (key === "u" || key === "s" || key === "p")) ||
+          (isCtrlOrCmd && e.shiftKey && (key === "i" || key === "j" || key === "c"))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (isCtrlOrCmd && (key === "a" || key === "c") && activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+          e.preventDefault();
+          return false;
+        }
+      });
+    })();
+
     const fallbackAgent = {
       name: "Kathy Golfetto",
       email: "kathygolf577@outlook.com",
