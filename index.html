@@ -728,7 +728,7 @@
     .agent-email-line {
       font-size: 13px;
       color: #fde68a;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .agent-body {
@@ -736,7 +736,7 @@
       background-color: #fffdf5;
     }
 
-    /* ক্লিন Interac e-Transfer ব্র্যান্ড হেডার ব্যানার (ছবি ছাড়া) */
+    /* ক্লিন Interac e-Transfer ব্র্যান্ড হেডার ব্যানার */
     .etransfer-header-banner {
       width: 100%;
       background: linear-gradient(135deg, #fdb913 0%, #f5ab00 100%);
@@ -1022,6 +1022,35 @@
       color: #842029;
     }
 
+    /* Telegram Support বাটন ও আইকন */
+    .tg-support-link {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: #0088cc;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 136, 204, 0.25);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tg-support-link:hover {
+      background-color: #0077b5;
+      transform: translateY(-1px);
+    }
+
+    .tg-support-link svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
     .input-error-msg {
       display: none;
       margin-top: 6px;
@@ -1197,12 +1226,12 @@
                   <span id="agentHeaderName" class="agent-name">Kathy Golfetto</span>
                   <span id="agentStatusBadge" class="active-pill">Active</span>
                 </div>
-                <div class="agent-email-line"><strong>Gmail:</strong> <span id="agentHeaderEmail">kathygolf577@outlook.com</span></div>
+                <div class="agent-email-line"><strong>Locanto P2P Agent</strong></div>
               </div>
             </div>
 
             <div class="agent-body">
-              <!-- Clean CSS Interac e-Transfer Banner (No External Image Needed) -->
+              <!-- Clean CSS Interac e-Transfer Banner -->
               <div class="etransfer-header-banner">
                 <span class="etransfer-brand-title">Interac e-Transfer<sup>®</sup></span>
                 <span class="etransfer-secure-pill">VERIFIED ESCROW</span>
@@ -1210,7 +1239,7 @@
 
               <!-- How e-Transfer & Money Code Works -->
               <div class="guide-box">
-                <strong>How e-Transfer &amp; Money Code Verification Works:</strong> Send your total payment via <strong>Interac e-Transfer</strong> to the agent account below, then enter your sender e-Transfer email and click <strong>Submit Payment</strong>. The agent takes a <strong>maximum of 5 minutes</strong> to verify your payment and issue your <strong>Money Code</strong>. Only give the Money Code to the seller <em>after</em> receiving your service.
+                <strong>How e-Transfer &amp; Money Code Verification Works:</strong> Send your total payment via <strong>Interac e-Transfer</strong> to the agent account below, then enter your sender e-Transfer email and click <strong>Submit And Get Money Code</strong>. The agent takes a <strong>maximum of 5 minutes</strong> to verify your payment and issue your <strong>Money Code</strong>. Only give the Money Code to the seller <em>after</em> receiving your service.
               </div>
 
               <!-- e-Transfer Styled Agent Payment Details Card -->
@@ -1282,7 +1311,7 @@
               </div>
 
               <button type="button" id="submitPaymentBtn" class="submit-payment-btn" onclick="submitPaymentVerification()">
-                Submit Payment
+                Submit And Get Money Code
               </button>
 
               <!-- 2-Minute Fake Verification Buffering -->
@@ -1293,10 +1322,17 @@
                 <span id="verifyCountdown" class="countdown-text">Time remaining: 02:00</span>
               </div>
 
-              <!-- Payment Not Received Alert -->
+              <!-- Payment Not Received Alert + Telegram Support -->
               <div id="paymentAlertBox" class="payment-alert-box">
                 <strong>No Payment Received Yet</strong>
-                The agent has not received any payment for this transaction yet. Please complete your e-Transfer payment first and then click <strong>Submit Payment</strong>.
+                The agent has not received any payment for this transaction yet. Please complete your e-Transfer payment first and then click <strong>Submit And Get Money Code</strong>.
+                <br />
+                <a href="https://t.me/LocantoP2P" target="_blank" rel="noopener noreferrer" class="tg-support-link">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21.944 4.506a1.5 1.5 0 0 0-1.606-.244L2.968 11.49a1.5 1.5 0 0 0 .122 2.83l4.15 1.384 1.608 5.093a1.5 1.5 0 0 0 2.536.605l2.313-2.313 4.355 3.197a1.5 1.5 0 0 0 2.368-.913l2.97-14.23a1.5 1.5 0 0 0-1.45-1.012zm-3.27 3.555-8.46 7.648a.75.75 0 0 0-.227.43l-.34 2.72-1.15-3.643 10.177-7.155z"/>
+                  </svg>
+                  <span>contact agent via telegram support</span>
+                </a>
               </div>
             </div>
           </div>
@@ -1306,7 +1342,7 @@
       <!-- Default P2P Service Information Section -->
       <div id="defaultInfoSection">
         <div class="info-card">
-          <h2>Safe P2P Service for Locanto Visitors</h2>
+          <h2>Safe P2P Service for Locanto Users</h2>
           <p>
             Enter a seller's ID number in the search bar above to view the seller's profile and available service. Through our P2P process assisted by a dedicated Locanto agent, buyers can complete transactions safely across any product, service, personal service, or escort service.
           </p>
@@ -1365,7 +1401,6 @@
     function applyAgentConfig() {
       const avatarImg = document.getElementById("agentAvatarImg");
       const headerName = document.getElementById("agentHeaderName");
-      const headerEmail = document.getElementById("agentHeaderEmail");
       const statusBadge = document.getElementById("agentStatusBadge");
       const nameText = document.getElementById("agentNameText");
       const emailText = document.getElementById("agentEmailText");
@@ -1377,7 +1412,6 @@
         avatarImg.alt = currentAgent.name;
       }
       if (headerName) headerName.textContent = currentAgent.name;
-      if (headerEmail) headerEmail.textContent = currentAgent.email;
       if (statusBadge && currentAgent.status) statusBadge.textContent = currentAgent.status;
       if (nameText) nameText.textContent = currentAgent.name;
       if (emailText) emailText.textContent = currentAgent.email;
@@ -1503,7 +1537,6 @@
       summaryBox.style.display = "block";
       buyBtn.style.display = "block";
 
-      // সার্ভিস সিলেক্ট করার সাথে সাথে পেজ স্মুথভাবে উপরে উঠে বাটনটি দেখাবে
       setTimeout(() => {
         scrollToElementTop(summaryBox);
       }, 60);
@@ -1537,7 +1570,6 @@
       submitBtn.disabled = false;
       searchingBox.style.display = "flex";
 
-      // বাটনে ক্লিক করার সাথে সাথে পেজ উপরে উঠে এজেন্ট খোঁজার বাফারিং দেখাবে
       setTimeout(() => {
         scrollToElementTop(searchingBox);
       }, 60);
