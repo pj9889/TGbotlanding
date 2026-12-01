@@ -1,6 +1,6 @@
 const AGENT_CONFIG = {
-  name: "pavel Golfetto",
-  email: "k2pavel577@outlook.com",
+  name: "MD Abdullah Al Noman",
+  email: "numan.payment@gmail.com",
   status: "Active",
   avatar: "sup1.webp"
 };
