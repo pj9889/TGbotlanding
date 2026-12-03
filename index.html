@@ -1143,36 +1143,20 @@
             <div class="select-hint">Tap to select a service package below:</div>
 
             <div class="service-options">
-              <div class="service-option" onclick="selectService(this, 'Incall - 30 Min', 120)">
+              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 30 Min', 80)">
                 <div class="option-left">
                   <span class="radio-circle"></span>
-                  <span class="service-title">Incall — 30 Min</span>
+                  <span class="service-title">Incall / Outcall — 30 Min</span>
                 </div>
-                <span class="service-price">$120</span>
+                <span class="service-price">$80</span>
               </div>
 
-              <div class="service-option" onclick="selectService(this, 'Incall - 60 Min', 200)">
+              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 60 Min', 130)">
                 <div class="option-left">
                   <span class="radio-circle"></span>
-                  <span class="service-title">Incall — 60 Min</span>
+                  <span class="service-title">Incall / Outcall — 60 Min</span>
                 </div>
-                <span class="service-price">$200</span>
-              </div>
-
-              <div class="service-option" onclick="selectService(this, 'Outcall - 30 Min', 150)">
-                <div class="option-left">
-                  <span class="radio-circle"></span>
-                  <span class="service-title">Outcall — 30 Min</span>
-                </div>
-                <span class="service-price">$150</span>
-              </div>
-
-              <div class="service-option" onclick="selectService(this, 'Outcall - 60 Min', 300)">
-                <div class="option-left">
-                  <span class="radio-circle"></span>
-                  <span class="service-title">Outcall — 60 Min</span>
-                </div>
-                <span class="service-price">$300</span>
+                <span class="service-price">$130</span>
               </div>
             </div>
 
@@ -1183,7 +1167,7 @@
                 <span id="baseAmount">$0.00</span>
               </div>
               <div class="price-row">
-                <span>Locanto Agent Fee / VAT (20%):</span>
+                <span>Locanto Agent Fee / VAT (10%):</span>
                 <span id="vatAmount">$0.00</span>
               </div>
               <div class="price-row total">
@@ -1276,7 +1260,7 @@
                 </div>
 
                 <div class="detail-row">
-                  <span class="detail-label">Total Payable (incl. 20% VAT):</span>
+                  <span class="detail-label">Total Payable (incl. 10% VAT):</span>
                   <div class="detail-value-wrap">
                     <span id="agentPayableTotal" class="detail-value">$0.00</span>
                   </div>
@@ -1360,7 +1344,7 @@
         <div class="info-card">
           <h2>Fees, Refunds &amp; Cancellation Rules</h2>
           <ul class="rule-list">
-            <li><strong>20% Service Fee:</strong> A 20% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
+            <li><strong>10% Service Fee:</strong> A 10% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
             <li><strong>24-Hour Scam / Non-Delivery Protection:</strong> If a seller scams you or fails to deliver the service, you can request a refund or payment cancellation from the agent within <strong>24 hours</strong>. Verification takes a maximum of <strong>24 hours</strong>.</li>
             <li><strong>Zero Fee on Cancelled P2P:</strong> If a P2P transaction is cancelled, the Locanto agent refunds your payment with <strong>no fee</strong>.</li>
           </ul>
@@ -1543,7 +1527,7 @@
       allOptions.forEach(opt => opt.classList.remove("selected"));
       element.classList.add("selected");
 
-      const agentVat = basePrice * 0.20;
+      const agentVat = basePrice * 0.10;
       const totalPrice = basePrice + agentVat;
 
       selectedPackage = {
