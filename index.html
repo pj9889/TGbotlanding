@@ -591,14 +591,21 @@
       margin-bottom: 0;
     }
 
-    @keyframes softPopup {
-      0%, 100% {
+    @keyframes softPopupOrangeCycle {
+      0%, 45% {
+        background-color: #00579e;
         transform: scale(1);
         box-shadow: 0 3px 8px rgba(0, 87, 158, 0.25);
       }
-      50% {
+      50%, 95% {
+        background-color: #ea580c;
         transform: scale(1.025);
-        box-shadow: 0 6px 16px rgba(0, 87, 158, 0.36);
+        box-shadow: 0 6px 16px rgba(234, 88, 12, 0.38);
+      }
+      100% {
+        background-color: #00579e;
+        transform: scale(1);
+        box-shadow: 0 3px 8px rgba(0, 87, 158, 0.25);
       }
     }
 
@@ -615,20 +622,19 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      animation: softPopup 2.2s ease-in-out infinite;
-      transition: background-color 0.15s ease;
+      animation: softPopupOrangeCycle 4s ease-in-out infinite;
+      transition: filter 0.15s ease;
     }
 
     .buy-agent-btn:hover {
-      background-color: #00447c;
-      animation-play-state: paused;
+      filter: brightness(0.94);
     }
 
     .btn-subtext {
       display: block;
       font-size: 11.5px;
       font-weight: 400;
-      color: #dcebf9;
+      color: #fff7ed;
       margin-top: 2px;
     }
 
@@ -1427,7 +1433,7 @@
     </main>
 
     <footer class="site-footer">
-      Copyright © 2006-2026 Locanto™ Australia
+      Copyright © 2006-2026 Locanto™
     </footer>
   </div>
 
