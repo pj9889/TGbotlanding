@@ -637,7 +637,6 @@
       animation: fadeIn 0.25s ease-in-out;
     }
 
-    /* Australia PayID / Osko Styling */
     .agent-card {
       border: 1.5px solid #00a870;
       border-radius: 12px;
@@ -780,7 +779,7 @@
       border-bottom: 1px solid #b3ebd4;
       border-radius: 0 8px 8px 0;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 13.5px;
       line-height: 1.55;
       color: #003828;
@@ -788,6 +787,42 @@
 
     .guide-box strong {
       color: #002b1e;
+    }
+
+    .ref-warning-highlight {
+      background-color: #fff3cd;
+      border: 2px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #451a03;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.16);
+    }
+
+    .ref-warning-badge {
+      display: inline-block;
+      background-color: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .ref-code-pill {
+      display: inline-block;
+      background-color: #fef3c7;
+      border: 1px solid #d97706;
+      color: #78350f;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     .payment-details-box {
@@ -1143,20 +1178,20 @@
             <div class="select-hint">Tap to select a service package below:</div>
 
             <div class="service-options">
-              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 30 Min', 80)">
+              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 30 Min', 150)">
                 <div class="option-left">
                   <span class="radio-circle"></span>
                   <span class="service-title">Incall / Outcall — 30 Min</span>
                 </div>
-                <span class="service-price">A$80</span>
+                <span class="service-price">A$150</span>
               </div>
 
-              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 60 Min', 130)">
+              <div class="service-option" onclick="selectService(this, 'Incall / Outcall - 60 Min', 250)">
                 <div class="option-left">
                   <span class="radio-circle"></span>
                   <span class="service-title">Incall / Outcall — 60 Min</span>
                 </div>
-                <span class="service-price">A$130</span>
+                <span class="service-price">A$250</span>
               </div>
             </div>
 
@@ -1167,7 +1202,7 @@
                 <span id="baseAmount">A$0.00</span>
               </div>
               <div class="price-row">
-                <span>Locanto Agent Fee / GST (10%):</span>
+                <span>Locanto Agent Fee / GST (20%):</span>
                 <span id="vatAmount">A$0.00</span>
               </div>
               <div class="price-row total">
@@ -1215,7 +1250,14 @@
               </div>
 
               <div class="guide-box">
-                <strong>How PayID / BSB Verification Works:</strong> Send your total payment via <strong>PayID (Osko)</strong> or <strong>BSB &amp; Account Number</strong> to the agent account below, then enter your sender account name/email and click <strong>Submit And Get Money Code</strong>. The agent takes a <strong>maximum of 5 minutes</strong> to verify your payment and issue your <strong>Money Code</strong>. Only give the Money Code to the seller <em>after</em> receiving your service.
+                <strong>How PayID / BSB Verification Works:</strong> Send your total payment via <strong>PayID (Osko)</strong> or <strong>BSB &amp; Account Number</strong> to the agent account below, then enter your <strong>Account Name</strong> or <strong>PayID</strong> and click <strong>Submit And Get Money Code</strong>. The agent takes a <strong>maximum of 5 minutes</strong> to verify your payment and issue your <strong>Money Code</strong>. Only give the Money Code to the seller <em>after</em> receiving your service.
+              </div>
+
+              <div class="ref-warning-highlight">
+                <span class="ref-warning-badge">Important Payment Rule</span>
+                <div>
+                  <strong>Do NOT write any sexual reference</strong> in the bank/PayID transfer description or note. In the payment reference field, simply write <span class="ref-code-pill">Thanks</span> or <strong>leave it blank</strong>.
+                </div>
               </div>
 
               <div class="payment-details-box">
@@ -1288,22 +1330,22 @@
                 </div>
 
                 <div class="detail-row">
-                  <span class="detail-label">Total Payable (incl. 10% GST):</span>
+                  <span class="detail-label">Total Payable (incl. 20% GST):</span>
                   <div class="detail-value-wrap">
                     <span id="agentPayableTotal" class="detail-value">A$0.00</span>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="buyerRefInput" class="form-label">Your Sender Account Name / PayID / Email:</label>
+                  <label for="buyerRefInput" class="form-label">Your Account Name or PayID (for payment verification):</label>
                   <input 
                     type="text" 
                     id="buyerRefInput" 
                     class="email-input" 
-                    placeholder="Enter your name, PayID or reference..."
+                    placeholder="Enter your Account Name or PayID..."
                   />
                   <div id="refErrorMsg" class="input-error-msg">
-                    Please enter your sender name, PayID, or email before submitting.
+                    Please enter your Account Name or PayID before submitting.
                   </div>
                 </div>
               </div>
@@ -1372,7 +1414,7 @@
         <div class="info-card">
           <h2>Fees, Refunds &amp; Cancellation Rules</h2>
           <ul class="rule-list">
-            <li><strong>10% Service Fee:</strong> A 10% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
+            <li><strong>20% Service Fee:</strong> A 20% Locanto agent fee is added to the seller's service price on every completed P2P transaction.</li>
             <li><strong>24-Hour Scam / Non-Delivery Protection:</strong> If a seller scams you or fails to deliver the service, you can request a refund or payment cancellation from the agent within <strong>24 hours</strong>. Verification takes a maximum of <strong>24 hours</strong>.</li>
             <li><strong>Zero Fee on Cancelled P2P:</strong> If a P2P transaction is cancelled, the Locanto agent refunds your payment with <strong>no fee</strong>.</li>
           </ul>
@@ -1574,7 +1616,7 @@
       allOptions.forEach(opt => opt.classList.remove("selected"));
       element.classList.add("selected");
 
-      const agentVat = basePrice * 0.10;
+      const agentVat = basePrice * 0.20;
       const totalPrice = basePrice + agentVat;
 
       selectedPackage = {
@@ -1700,7 +1742,7 @@
 
       const refVal = refInput.value.trim();
 
-      if (refVal.length < 3) {
+      if (refVal.length < 2) {
         errorMsg.style.display = "block";
         refInput.focus();
         return;
